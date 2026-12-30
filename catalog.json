@@ -9,42 +9,58 @@
     {
       "name": "BloodBrowser",
       "repository": "https://github.com/tarunag10/BloodBrowser",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "6e758d17e02cc2715683917e5c4f2eab83212668",
+      "verification": "https://github.com/tarunag10/BloodBrowser/actions/runs/52841327950"
     },
     {
       "name": "BloodCode",
       "repository": "https://github.com/tarunag10/BloodCode",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "4db614310e37b27f10d8afa7fa91d1259997882c",
+      "verification": "https://github.com/tarunag10/BloodCode/actions/runs/52841330050"
     },
     {
       "name": "BloodAgentOS",
       "repository": "https://github.com/tarunag10/BloodAgentOS",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "25a768285bd834bf61bfd2f88f0ee9967ae97c46",
+      "verification": "https://github.com/tarunag10/BloodAgentOS/actions/runs/52841324947"
     },
     {
       "name": "BloodFlow",
       "repository": "https://github.com/tarunag10/BloodFlow",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "472aed72b72e6a79fb86d1a6effc3e4dc12bcd4c",
+      "verification": "https://github.com/tarunag10/BloodFlow/actions/runs/52841321153"
     },
     {
       "name": "BloodStudio",
       "repository": "https://github.com/tarunag10/BloodStudio",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "0a804aca07ec483d99dbd9e9c3be84388b278b80",
+      "verification": "https://github.com/tarunag10/BloodStudio/actions/runs/52841347061"
     },
     {
       "name": "BloodDrive",
       "repository": "https://github.com/tarunag10/BloodDrive",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "fcdc72118b14ff9d8f289015ea099bc62656bb3b",
+      "verification": "https://github.com/tarunag10/BloodDrive/actions/runs/52841345281"
     },
     {
       "name": "BloodGit",
       "repository": "https://github.com/tarunag10/BloodGit",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "4b5bd364bdd04b3ff0cb5c5af7a4a716b88f5d4f",
+      "verification": "https://github.com/tarunag10/BloodGit/actions/runs/52841348320"
     },
     {
       "name": "BloodTest",
       "repository": "https://github.com/tarunag10/BloodTest",
-      "status": "repository-created"
+      "status": "foundation-merged",
+      "mergeCommit": "8a1cf5b61b0443d56c0055e380ba0a8d7cea379b",
+      "verification": "https://github.com/tarunag10/BloodTest/actions/runs/52841349700"
     },
     {
       "name": "BloodObserve",
