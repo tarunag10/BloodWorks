@@ -1,0 +1,9 @@
+namespace bloodworks_bench
+
+pub fn bench_budget(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() {
+        if bloodworks.fits(count.black_box(), 1, std.u64.MAX) { count = count.wrapping_add(1) }
+    }
+    count
+}

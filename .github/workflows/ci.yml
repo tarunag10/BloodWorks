@@ -18,6 +18,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
       - run: blood --version && clang --version
+      - run: blood pkg lock
       - run: blood check
       - run: blood lint
       - run: blood test
