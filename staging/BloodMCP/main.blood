@@ -32,6 +32,9 @@ pub fn main() -> u8 needs { std.sys.Stdio } {
 }
 pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
     let count: u64 = 0
-    while b.step() { count = count.wrapping_add(count_bytes("hello café".black_box()).black_box()) }
+    while b.step() {
+        let value = if count.black_box() % 2 == 0 { "hello café" } else { "world" }
+        count = count.wrapping_add(count_bytes(value).black_box())
+    }
     count
 }
