@@ -1,0 +1,19 @@
+# Native validation evidence (2026-12-30 UTC)
+
+These are **experimental domain kernels, not full applications**. The runs below installed checksum-verified Blood 0.0.26, used Ubuntu 24.04 x86_64 with Clang 18, checked and linted code, executed VM and native unit tests, built a CLI and ran an accept-case smoke test. Each application consumes the pure BloodWorks 0.1.1 package at commit `1530f09bf38057655e7bdf5b6d4a698cc35c6191`, path `packages/core`.
+
+| Repository | Merged commit | VM + native tests | Median ns/iteration | p95 ns/iteration | Peak RSS MiB | Evidence |
+|---|---|---:|---:|---:|---:|---|
+| [BloodWorks](https://github.com/tarunag10/BloodWorks) | [5c3d048](https://github.com/tarunag10/BloodWorks/commit/5c3d04801a1f651e2ba1f7366fd7c78ac7b25d62) | 3 + 3 | 0.78 | 0.78 | 1.9 | [CI](https://github.com/tarunag10/BloodWorks/actions/runs/52841267883) |
+| [BloodBrowser](https://github.com/tarunag10/BloodBrowser) | [6e758d1](https://github.com/tarunag10/BloodBrowser/commit/6e758d17e02cc2715683917e5c4f2eab83212668) | 3 + 3 | 0.24 | 0.24 | 1.9 | [CI](https://github.com/tarunag10/BloodBrowser/actions/runs/52841327950) |
+| [BloodCode](https://github.com/tarunag10/BloodCode) | [4db6143](https://github.com/tarunag10/BloodCode/commit/4db614310e37b27f10d8afa7fa91d1259997882c) | 3 + 3 | 2.38 | 2.45 | 1.9 | [CI](https://github.com/tarunag10/BloodCode/actions/runs/52841330050) |
+| [BloodAgentOS](https://github.com/tarunag10/BloodAgentOS) | [25a7682](https://github.com/tarunag10/BloodAgentOS/commit/25a768285bd834bf61bfd2f88f0ee9967ae97c46) | 4 + 4 | 0.67 | 0.73 | 1.9 | [CI](https://github.com/tarunag10/BloodAgentOS/actions/runs/52841324947) |
+| [BloodFlow](https://github.com/tarunag10/BloodFlow) | [472aed7](https://github.com/tarunag10/BloodFlow/commit/472aed72b72e6a79fb86d1a6effc3e4dc12bcd4c) | 4 + 4 | 0.82 | 0.82 | 1.9 | [CI](https://github.com/tarunag10/BloodFlow/actions/runs/52841321153) |
+| [BloodStudio](https://github.com/tarunag10/BloodStudio) | [0a804ac](https://github.com/tarunag10/BloodStudio/commit/0a804aca07ec483d99dbd9e9c3be84388b278b80) | 4 + 4 | 0.26 | 0.29 | 1.9 | [CI](https://github.com/tarunag10/BloodStudio/actions/runs/52841347061) |
+| [BloodDrive](https://github.com/tarunag10/BloodDrive) | [fcdc721](https://github.com/tarunag10/BloodDrive/commit/fcdc72118b14ff9d8f289015ea099bc62656bb3b) | 3 + 3 | 2.43 | 2.51 | 1.9 | [CI](https://github.com/tarunag10/BloodDrive/actions/runs/52841345281) |
+| [BloodGit](https://github.com/tarunag10/BloodGit) | [4b5bd36](https://github.com/tarunag10/BloodGit/commit/4b5bd364bdd04b3ff0cb5c5af7a4a716b88f5d4f) | 3 + 3 | 0.27 | 0.27 | 1.9 | [CI](https://github.com/tarunag10/BloodGit/actions/runs/52841348320) |
+| [BloodTest](https://github.com/tarunag10/BloodTest) | [8a1cf5b](https://github.com/tarunag10/BloodTest/commit/8a1cf5b61b0443d56c0055e380ba0a8d7cea379b) | 3 + 3 | 0.47 | 0.47 | 1.9 | [CI](https://github.com/tarunag10/BloodTest/actions/runs/52841349700) |
+
+All listed checks reported zero lint findings and no unit-test failures. Numeric microbenchmarks are limited to small in-memory predicates and test harness overhead; they do not measure a browser, editor, video pipeline, indexing engine or full workflow, and are not comparative performance claims. The hosted hardware was shared and results are not a deployment SLA. macOS, Windows, browser engine, native GUI, persistence, security and third-party integration tests are still pending.
+
+The first app trial detected a capability failure because the initial core package exposed a machine-dependent benchmark. BloodWorks PR #2 separated the shared pure package and local benchmark harness; all eight application CI runs above subsequently passed and were merged. Remaining catalog projects are planned because GitHub rejected more repository creation requests with a rate limit.
