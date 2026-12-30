@@ -1,0 +1,5 @@
+Package {
+    name: "bloodworks_bench"
+    caps: []
+    deps: [Dep { name: "bloodworks", caps: [] }]
+}

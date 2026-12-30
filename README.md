@@ -2,7 +2,7 @@
 
 Independent public Blood applications with shared, versioned packages. **Experimental foundation**; not a release or a claim of production readiness.
 
-The root package exposes pure resource-budget and bounds contracts. Applications pin an immutable Git revision of this package. Native engines remain independently buildable. See [architecture](docs/architecture.md) and [catalog](catalog.json).
+The pure package at `packages/core` exposes pure resource-budget and bounds contracts. Applications pin an immutable Git revision and the `packages/core` subdirectory. The benchmark harness is a separate workspace member and is never fetched as a dependency. Native engines remain independently buildable. See [architecture](docs/architecture.md) and [catalog](catalog.json).
 
 ## Verify
 
