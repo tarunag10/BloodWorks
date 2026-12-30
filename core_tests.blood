@@ -1,0 +1,20 @@
+namespace bloodworks
+
+test "exact budget and empty request" {
+    assert fits(7, 3, 10)
+    assert fits(10, 0, 10)
+    assert !fits(10, 1, 10)
+    assert !fits(11, 0, 10)
+}
+
+test "max unsigned value never overflows" {
+    assert fits(std.u64.MAX, 0, std.u64.MAX)
+    assert !fits(std.u64.MAX, 1, std.u64.MAX)
+    assert !valid_span(std.u64.MAX, 2, 10)
+}
+
+test "contract version" {
+    assert api_compatible(0, 1)
+    assert !api_compatible(1, 1)
+    assert !api_compatible(0, 2)
+}
