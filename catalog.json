@@ -73,17 +73,26 @@
     {
       "name": "BloodObserve",
       "repository": "https://github.com/tarunag10/BloodObserve",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "86a2a0feb4cc73ca90e24733279fcccf798901f7",
+      "verification": "https://github.com/tarunag10/BloodObserve/actions/runs/52848867515",
+      "version": "0.1.0"
     },
     {
       "name": "BloodResearch",
       "repository": "https://github.com/tarunag10/BloodResearch",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "1e910f5e3d2325909595f86cf60106444de24fd6",
+      "verification": "https://github.com/tarunag10/BloodResearch/actions/runs/52848860489",
+      "version": "0.1.0"
     },
     {
       "name": "BloodTerminal",
       "repository": "https://github.com/tarunag10/BloodTerminal",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "2aa3bc1b7a9799ba3cb2643ef273a8814b177390",
+      "verification": "https://github.com/tarunag10/BloodTerminal/actions/runs/52848869985",
+      "version": "0.1.0"
     },
     {
       "name": "BloodBuild",
