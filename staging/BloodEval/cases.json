@@ -1,0 +1,54 @@
+[
+  {
+    "input": {
+      "items": [
+        {
+          "id": "a",
+          "expected": "yes",
+          "actual": "yes"
+        },
+        {
+          "id": "b",
+          "expected": "no",
+          "actual": "No"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "passed": 1,
+      "failed": [
+        "b"
+      ]
+    }
+  },
+  {
+    "input": {
+      "items": [
+        {
+          "id": "",
+          "expected": "",
+          "actual": ""
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "invalid case id",
+      "passed": 0,
+      "failed": []
+    }
+  },
+  {
+    "input": {
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "passed": 0,
+      "failed": []
+    }
+  }
+]

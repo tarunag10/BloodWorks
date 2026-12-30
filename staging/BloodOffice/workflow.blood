@@ -1,0 +1,30 @@
+namespace blood_office
+
+@derive(std.Json)
+pub struct Summary { pub kind: str, pub entries: u64, pub document_bytes: u64 }
+pub fn inspect(data: [u8]) -> Summary fails { zip.Error } {
+    let opts = zip.Options.default()
+    let archive = zip.Archive.from_bytes_with(data, opts)?
+    let _ = archive.bytes("[Content_Types].xml", opts)?
+    let kind = if archive.find("word/document.xml").is_some() { "docx" } else if archive.find("xl/workbook.xml").is_some() { "xlsx" } else if archive.find("ppt/presentation.xml").is_some() { "pptx" } else { "unknown" }
+    let path = if kind == "docx" { "word/document.xml" } else if kind == "xlsx" { "xl/workbook.xml" } else if kind == "pptx" { "ppt/presentation.xml" } else { "[Content_Types].xml" }
+    let bytes = archive.bytes(path, opts)?
+    Summary { kind: kind.clone(), entries: archive.entries().len(), document_bytes: bytes.len() }
+}
+fn fixture() -> Vec<u8> fails { zip.Error } {
+    let archive = zip.Archive.new()
+    let xml = std.bytes.of_str("<Types/>")
+    archive.put("[Content_Types].xml", xml.view_of(), .Stored)?
+    let doc = std.bytes.of_str("<document/>")
+    archive.put("word/document.xml",doc.view_of(),.Stored)?
+    zip.Archive.to_bytes(archive)
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let data = fixture() ?? []
+    let count: u64 = 0
+    while b.step() {
+        let result = try inspect(data.view_of())
+        if result is .Ok(summary) { count = count.wrapping_add(summary.entries.black_box()) }
+    }
+    count
+}

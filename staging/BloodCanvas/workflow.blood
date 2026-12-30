@@ -1,0 +1,51 @@
+namespace blood_canvas
+
+@derive(std.Json)
+pub struct Item {
+    pub id: str
+    pub x: u64
+    pub y: u64
+    pub w: u64
+    pub h: u64
+}
+@derive(std.Json)
+pub struct Request {
+    pub width: u64
+    pub height: u64
+    pub items: Vec<Item>
+}
+@derive(std.Json)
+pub struct Response {
+    pub ok: bool
+    pub error: str
+    pub overlap_count: u64
+}
+priv fn bad(message: str) -> Response { Response { ok: false, error: message.clone(), overlap_count: 0 } }
+pub fn plan(req: Request) -> Response {
+    if !bloodworks.fits(req.items.len(), 0, 4096) { return bad("item limit") }
+    let overlap_count: u64 = 0
+    let seen: Vec<str> = []
+    for i in 0..req.items.len() {
+        let e = req.items[i]
+        if e.id.trim().is_empty() || seen.contains(e.id) || e.w == 0 || e.h == 0 { return bad("invalid layer") }
+        seen.push(e.id.clone())
+        if !bloodworks.valid_span(e.x,e.w,req.width) || !bloodworks.valid_span(e.y,e.h,req.height) { return bad("out of bounds") }
+        for j in 0..i {
+            let p = req.items[j]
+            if e.x < p.x + p.w && p.x < e.x + e.w && e.y < p.y + p.h && p.y < e.y + e.h { overlap_count += 1 }
+        }
+    }
+    Response { ok: true, error: "", overlap_count }
+}
+pub fn process_json(text: str) -> str fails { std.json.Bad } {
+    let req = std.json.decode<Request>(text)?
+    std.json.encode(plan(req))
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() {
+        let result = process_json("{\"width\":10,\"height\":10,\"items\":[{\"id\":\"a\",\"x\":0,\"y\":0,\"w\":5,\"h\":5},{\"id\":\"b\",\"x\":4,\"y\":4,\"w\":2,\"h\":2},{\"id\":\"c\",\"x\":6,\"y\":6,\"w\":2,\"h\":2}]}") ?? ""
+        count = count.wrapping_add(result.len().black_box())
+    }
+    count
+}

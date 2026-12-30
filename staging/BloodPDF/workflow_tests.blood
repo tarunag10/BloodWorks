@@ -1,0 +1,11 @@
+namespace blood_pdf
+
+test "valid one-page fixture" {
+    let data = std.bytes.of_str(FIXTURE)
+    assert inspect(data.view_of())?.pages == 1
+}
+test "bad PDF rejected" {
+    let data = std.bytes.of_str("not a pdf")
+    let r = try inspect(data.view_of())
+    assert r.is_err()
+}

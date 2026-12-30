@@ -1,0 +1,34 @@
+name: Staged independent application verification
+on:
+  pull_request:
+    paths: ['staging/**', '.github/workflows/staged-apps.yml']
+  push:
+    paths: ['staging/**', '.github/workflows/staged-apps.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [BloodRAG, BloodContext, BloodMemory, BloodEval, BloodSheets, BloodDesign, BloodCanvas, BloodSync, BloodBackup, BloodSearch, BloodDataset, BloodPDF, BloodOffice, BloodMCP]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned release
+        run: |
+          mkdir -p "$RUNNER_TEMP/blood"
+          curl -fsSL --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o "$RUNNER_TEMP/blood.tar.gz"
+          echo "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  $RUNNER_TEMP/blood.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+      - working-directory: staging/${{ matrix.app }}
+        run: |
+          blood pkg lock
+          blood check
+          blood lint
+          blood test
+          blood test --engine native
+          blood build -o app
+          if test -f integration.py; then python3 integration.py; else python3 ../integration.py; fi
+          blood bench

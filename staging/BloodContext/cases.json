@@ -1,0 +1,63 @@
+[
+  {
+    "input": {
+      "budget": 8,
+      "items": [
+        {
+          "id": "a",
+          "bytes": 5,
+          "required": false
+        },
+        {
+          "id": "b",
+          "bytes": 4,
+          "required": true
+        },
+        {
+          "id": "c",
+          "bytes": 3,
+          "required": false
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "packed": [
+        "b",
+        "c"
+      ],
+      "bytes": 7
+    }
+  },
+  {
+    "input": {
+      "budget": 1,
+      "items": [
+        {
+          "id": "a",
+          "bytes": 2,
+          "required": true
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "required context exceeds budget",
+      "packed": [],
+      "bytes": 0
+    }
+  },
+  {
+    "input": {
+      "budget": 0,
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "packed": [],
+      "bytes": 0
+    }
+  }
+]

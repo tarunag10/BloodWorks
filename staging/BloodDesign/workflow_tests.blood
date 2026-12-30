@@ -1,0 +1,25 @@
+namespace blood_design
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"grid\":4,\"items\":[{\"id\":\"a\",\"spacing\":8},{\"id\":\"b\",\"spacing\":7}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.off_grid.len() == 1
+    assert result.off_grid[0] == "b"
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"grid\":0,\"items\":[]}")?)?
+    assert result.ok == false
+    assert result.error == "invalid grid"
+    assert result.off_grid.len() == 0
+
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"grid\":1,\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.off_grid.len() == 0
+
+}

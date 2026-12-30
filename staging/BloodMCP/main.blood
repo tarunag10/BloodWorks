@@ -1,0 +1,37 @@
+namespace blood_mcp
+
+@derive(std.Json)
+@std.Json(deny_unknown_fields)
+pub struct TextArgs { pub text: str }
+
+pub fn count_bytes(text: str) -> u64 { text.len() }
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let schema = mcp.Schema.parse("{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"]}")?
+        let catalog = mcp.Catalog.new(tools: [mcp.Tool.new("count_bytes", "Count UTF-8 bytes of supplied text.", move schema)])?
+        let session = mcp.Session.new(mcp.Session.Config.new("blood_mcp", "0.1.0"), move catalog)?
+        let runner = mcp.stdio.Runner.new()
+        while runner.next(mut session)? is .Some(event) {
+            match move event {
+                .CallTool(call) => {
+                    let out = match try call.decode<TextArgs>() {
+                        .Ok(args) => mcp.Tool.Result.text("${count_bytes(args.text)}"),
+                        .Err(bad) => mcp.Tool.Result.error(bad.format()),
+                    }
+                    let _ = session.reply_tool(call.id, move out)
+                }
+                _ => ()
+            }
+        }
+        0
+    } catch {
+        mcp.Error { message, .. } => { std.sys.Stdio.eprintln("blood_mcp: $message"); 1 }
+        mcp.stdio.Error { message, .. } => { std.sys.Stdio.eprintln("blood_mcp: $message"); 1 }
+    }
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() { count = count.wrapping_add(count_bytes("hello café".black_box()).black_box()) }
+    count
+}

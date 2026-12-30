@@ -1,0 +1,46 @@
+namespace blood_eval
+
+@derive(std.Json)
+pub struct Item {
+    pub id: str
+    pub expected: str
+    pub actual: str
+}
+@derive(std.Json)
+pub struct Request {
+    pub items: Vec<Item>
+}
+@derive(std.Json)
+pub struct Response {
+    pub ok: bool
+    pub error: str
+    pub passed: u64
+    pub failed: Vec<str>
+}
+priv fn bad(message: str) -> Response { Response { ok: false, error: message.clone(), passed: 0, failed: [] } }
+pub fn plan(req: Request) -> Response {
+    if !bloodworks.fits(req.items.len(), 0, 4096) { return bad("item limit") }
+    let passed: u64 = 0
+    let failed: Vec<str> = []
+    let seen: Vec<str> = []
+    for i in 0..req.items.len() {
+        let e = req.items[i]
+        if e.id.trim().is_empty() || seen.contains(e.id) { return bad("invalid case id") }
+        seen.push(e.id.clone())
+        if e.actual == e.expected { passed += 1 }
+        else { failed.push(e.id.clone()) }
+    }
+    Response { ok: true, error: "", passed, failed: move failed }
+}
+pub fn process_json(text: str) -> str fails { std.json.Bad } {
+    let req = std.json.decode<Request>(text)?
+    std.json.encode(plan(req))
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() {
+        let result = process_json("{\"items\":[{\"id\":\"a\",\"expected\":\"yes\",\"actual\":\"yes\"},{\"id\":\"b\",\"expected\":\"no\",\"actual\":\"No\"}]}") ?? ""
+        count = count.wrapping_add(result.len().black_box())
+    }
+    count
+}

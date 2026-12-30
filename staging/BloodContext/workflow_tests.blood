@@ -1,0 +1,29 @@
+namespace blood_context
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"budget\":8,\"items\":[{\"id\":\"a\",\"bytes\":5,\"required\":false},{\"id\":\"b\",\"bytes\":4,\"required\":true},{\"id\":\"c\",\"bytes\":3,\"required\":false}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.packed.len() == 2
+    assert result.packed[0] == "b"
+    assert result.packed[1] == "c"
+    assert result.bytes == 7
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"budget\":1,\"items\":[{\"id\":\"a\",\"bytes\":2,\"required\":true}]}")?)?
+    assert result.ok == false
+    assert result.error == "required context exceeds budget"
+    assert result.packed.len() == 0
+
+    assert result.bytes == 0
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"budget\":0,\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.packed.len() == 0
+
+    assert result.bytes == 0
+}

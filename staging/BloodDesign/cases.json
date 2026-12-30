@@ -1,0 +1,46 @@
+[
+  {
+    "input": {
+      "grid": 4,
+      "items": [
+        {
+          "id": "a",
+          "spacing": 8
+        },
+        {
+          "id": "b",
+          "spacing": 7
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "off_grid": [
+        "b"
+      ]
+    }
+  },
+  {
+    "input": {
+      "grid": 0,
+      "items": []
+    },
+    "expected": {
+      "ok": false,
+      "error": "invalid grid",
+      "off_grid": []
+    }
+  },
+  {
+    "input": {
+      "grid": 1,
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "off_grid": []
+    }
+  }
+]

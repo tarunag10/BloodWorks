@@ -1,0 +1,27 @@
+namespace blood_dataset
+
+@derive(std.Json)
+pub struct Summary { pub rows: u64, pub columns: u64, pub ragged: u64 }
+pub fn inspect(data: [u8]) -> Summary fails { csv.Error } {
+    let opts = csv.Options { strict_quotes: true }
+    let cur = csv.Cursor.new(csv.bom_len(data), 1)
+    let rec = csv.OwnedRecord.new()
+    let rows: u64 = 0
+    let columns: u64 = 0
+    let ragged: u64 = 0
+    while cur.next_record(data, opts, mut rec)? is .Some(row) {
+        if rows == 0 { columns = row.fields }
+        else if row.fields != columns { ragged += 1 }
+        rows += 1
+    }
+    Summary { rows, columns, ragged }
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let data = std.bytes.of_str("id,value\n1,ok\n2,\"a,b\"\n")
+    let count: u64 = 0
+    while b.step() {
+        let result = inspect(data.view_of()) catch { csv.Error { .. } => Summary { rows:0, columns:0, ragged:0 } }
+        count = count.wrapping_add(result.rows.black_box())
+    }
+    count
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "input": {
+      "items": [
+        {
+          "id": "a",
+          "base": "1",
+          "local": "2",
+          "remote": "1"
+        },
+        {
+          "id": "b",
+          "base": "1",
+          "local": "1",
+          "remote": "2"
+        },
+        {
+          "id": "c",
+          "base": "1",
+          "local": "2",
+          "remote": "3"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "push_ids": [
+        "a"
+      ],
+      "pull_ids": [
+        "b"
+      ],
+      "conflicts": [
+        "c"
+      ]
+    }
+  },
+  {
+    "input": {
+      "items": [
+        {
+          "id": "",
+          "base": "",
+          "local": "",
+          "remote": ""
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "invalid record",
+      "push_ids": [],
+      "pull_ids": [],
+      "conflicts": []
+    }
+  },
+  {
+    "input": {
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "push_ids": [],
+      "pull_ids": [],
+      "conflicts": []
+    }
+  }
+]

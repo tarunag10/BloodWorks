@@ -1,0 +1,51 @@
+namespace blood_backup
+
+@derive(std.Json)
+pub struct Item {
+    pub path: str
+    pub previous: str
+    pub current: str
+    pub bytes: u64
+}
+@derive(std.Json)
+pub struct Request {
+    pub budget: u64
+    pub items: Vec<Item>
+}
+@derive(std.Json)
+pub struct Response {
+    pub ok: bool
+    pub error: str
+    pub changed: Vec<str>
+    pub total: u64
+}
+priv fn bad(message: str) -> Response { Response { ok: false, error: message.clone(), changed: [], total: 0 } }
+pub fn plan(req: Request) -> Response {
+    if !bloodworks.fits(req.items.len(), 0, 4096) { return bad("item limit") }
+    let changed: Vec<str> = []
+    let seen: Vec<str> = []
+    let total: u64 = 0
+    for i in 0..req.items.len() {
+        let e = req.items[i]
+        if e.path.trim().is_empty() || seen.contains(e.path) || e.current.is_empty() { return bad("invalid file record") }
+        seen.push(e.path.clone())
+        if e.previous != e.current {
+            if !bloodworks.fits(total, e.bytes, req.budget) { return bad("backup exceeds budget") }
+            total += e.bytes
+            changed.push(e.path.clone())
+        }
+    }
+    Response { ok: true, error: "", changed: move changed, total }
+}
+pub fn process_json(text: str) -> str fails { std.json.Bad } {
+    let req = std.json.decode<Request>(text)?
+    std.json.encode(plan(req))
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() {
+        let result = process_json("{\"budget\":8,\"items\":[{\"path\":\"a\",\"previous\":\"x\",\"current\":\"y\",\"bytes\":8},{\"path\":\"b\",\"previous\":\"z\",\"current\":\"z\",\"bytes\":20}]}") ?? ""
+        count = count.wrapping_add(result.len().black_box())
+    }
+    count
+}
