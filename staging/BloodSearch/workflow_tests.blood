@@ -1,0 +1,25 @@
+namespace blood_search
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"terms\":[\"red\",\"blue\"],\"items\":[{\"id\":\"a\",\"text\":\"red blue\"},{\"id\":\"b\",\"text\":\"red\"}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.matches.len() == 1
+    assert result.matches[0] == "a"
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"terms\":[],\"items\":[]}")?)?
+    assert result.ok == false
+    assert result.error == "invalid query"
+    assert result.matches.len() == 0
+
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"terms\":[\"red\"],\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.matches.len() == 0
+
+}

@@ -1,0 +1,44 @@
+namespace blood_design
+
+@derive(std.Json)
+pub struct Item {
+    pub id: str
+    pub spacing: u64
+}
+@derive(std.Json)
+pub struct Request {
+    pub grid: u64
+    pub items: Vec<Item>
+}
+@derive(std.Json)
+pub struct Response {
+    pub ok: bool
+    pub error: str
+    pub off_grid: Vec<str>
+}
+priv fn bad(message: str) -> Response { Response { ok: false, error: message.clone(), off_grid: [] } }
+pub fn plan(req: Request) -> Response {
+    if !bloodworks.fits(req.items.len(), 0, 4096) { return bad("item limit") }
+    if req.grid == 0 { return bad("invalid grid") }
+    let off_grid: Vec<str> = []
+    let seen: Vec<str> = []
+    for i in 0..req.items.len() {
+        let e = req.items[i]
+        if e.id.trim().is_empty() || seen.contains(e.id) { return bad("invalid layer id") }
+        seen.push(e.id.clone())
+        if e.spacing % req.grid != 0 { off_grid.push(e.id.clone()) }
+    }
+    Response { ok: true, error: "", off_grid: move off_grid }
+}
+pub fn process_json(text: str) -> str fails { std.json.Bad } {
+    let req = std.json.decode<Request>(text)?
+    std.json.encode(plan(req))
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() {
+        let result = process_json("{\"grid\":4,\"items\":[{\"id\":\"a\",\"spacing\":8},{\"id\":\"b\",\"spacing\":7}]}") ?? ""
+        count = count.wrapping_add(result.len().black_box())
+    }
+    count
+}

@@ -1,0 +1,28 @@
+namespace blood_backup
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"budget\":8,\"items\":[{\"path\":\"a\",\"previous\":\"x\",\"current\":\"y\",\"bytes\":8},{\"path\":\"b\",\"previous\":\"z\",\"current\":\"z\",\"bytes\":20}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.changed.len() == 1
+    assert result.changed[0] == "a"
+    assert result.total == 8
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"budget\":1,\"items\":[{\"path\":\"a\",\"previous\":\"x\",\"current\":\"y\",\"bytes\":8}]}")?)?
+    assert result.ok == false
+    assert result.error == "backup exceeds budget"
+    assert result.changed.len() == 0
+
+    assert result.total == 0
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"budget\":0,\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.changed.len() == 0
+
+    assert result.total == 0
+}

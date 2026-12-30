@@ -1,0 +1,60 @@
+[
+  {
+    "input": {
+      "budget": 8,
+      "items": [
+        {
+          "path": "a",
+          "previous": "x",
+          "current": "y",
+          "bytes": 8
+        },
+        {
+          "path": "b",
+          "previous": "z",
+          "current": "z",
+          "bytes": 20
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "changed": [
+        "a"
+      ],
+      "total": 8
+    }
+  },
+  {
+    "input": {
+      "budget": 1,
+      "items": [
+        {
+          "path": "a",
+          "previous": "x",
+          "current": "y",
+          "bytes": 8
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "backup exceeds budget",
+      "changed": [],
+      "total": 0
+    }
+  },
+  {
+    "input": {
+      "budget": 0,
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "changed": [],
+      "total": 0
+    }
+  }
+]

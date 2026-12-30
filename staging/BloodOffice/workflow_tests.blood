@@ -1,0 +1,14 @@
+namespace blood_office
+
+test "Office-like ZIP package" {
+    let data = fixture()?
+    let result = inspect(data.view_of())?
+    assert result.kind == "docx"
+    assert result.entries == 2
+    assert result.document_bytes == 11
+}
+test "non-archive rejected" {
+    let data = std.bytes.of_str("bad")
+    let result = try inspect(data.view_of())
+    assert result.is_err()
+}

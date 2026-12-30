@@ -1,0 +1,68 @@
+[
+  {
+    "input": {
+      "width": 10,
+      "height": 10,
+      "items": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 5
+        },
+        {
+          "id": "b",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "id": "c",
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "overlap_count": 1
+    }
+  },
+  {
+    "input": {
+      "width": 10,
+      "height": 10,
+      "items": [
+        {
+          "id": "a",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "out of bounds",
+      "overlap_count": 0
+    }
+  },
+  {
+    "input": {
+      "width": 1,
+      "height": 1,
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "overlap_count": 0
+    }
+  }
+]

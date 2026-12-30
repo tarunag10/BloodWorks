@@ -1,0 +1,13 @@
+namespace blood_office
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let data = std.sys.Stdio.read_all_bytes(16777216)?
+        let result = try inspect(data.view_of())
+        if result is .Ok(summary) {
+            std.sys.Stdio.write_out(std.json.encode(summary))?
+            return 0
+        }
+        2
+    } catch { std.sys.IoError { .. } => 1 }
+}

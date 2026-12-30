@@ -1,0 +1,52 @@
+namespace blood_sync
+
+@derive(std.Json)
+pub struct Item {
+    pub id: str
+    pub base: str
+    pub local: str
+    pub remote: str
+}
+@derive(std.Json)
+pub struct Request {
+    pub items: Vec<Item>
+}
+@derive(std.Json)
+pub struct Response {
+    pub ok: bool
+    pub error: str
+    pub push_ids: Vec<str>
+    pub pull_ids: Vec<str>
+    pub conflicts: Vec<str>
+}
+priv fn bad(message: str) -> Response { Response { ok: false, error: message.clone(), push_ids: [], pull_ids: [], conflicts: [] } }
+pub fn plan(req: Request) -> Response {
+    if !bloodworks.fits(req.items.len(), 0, 4096) { return bad("item limit") }
+    let push_ids: Vec<str> = []
+    let pull_ids: Vec<str> = []
+    let conflicts: Vec<str> = []
+    let seen: Vec<str> = []
+    for i in 0..req.items.len() {
+        let e = req.items[i]
+        if e.id.trim().is_empty() || seen.contains(e.id) { return bad("invalid record") }
+        seen.push(e.id.clone())
+        if e.local != e.remote {
+            if e.local == e.base { pull_ids.push(e.id.clone()) }
+            else if e.remote == e.base { push_ids.push(e.id.clone()) }
+            else { conflicts.push(e.id.clone()) }
+        }
+    }
+    Response { ok: true, error: "", push_ids: move push_ids, pull_ids: move pull_ids, conflicts: move conflicts }
+}
+pub fn process_json(text: str) -> str fails { std.json.Bad } {
+    let req = std.json.decode<Request>(text)?
+    std.json.encode(plan(req))
+}
+pub fn bench_workflow(mut b: std.perf.Bencher) -> u64 {
+    let count: u64 = 0
+    while b.step() {
+        let result = process_json("{\"items\":[{\"id\":\"a\",\"base\":\"1\",\"local\":\"2\",\"remote\":\"1\"},{\"id\":\"b\",\"base\":\"1\",\"local\":\"1\",\"remote\":\"2\"},{\"id\":\"c\",\"base\":\"1\",\"local\":\"2\",\"remote\":\"3\"}]}") ?? ""
+        count = count.wrapping_add(result.len().black_box())
+    }
+    count
+}

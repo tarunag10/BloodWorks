@@ -1,0 +1,51 @@
+[
+  {
+    "input": {
+      "terms": [
+        "red",
+        "blue"
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "red blue"
+        },
+        {
+          "id": "b",
+          "text": "red"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "matches": [
+        "a"
+      ]
+    }
+  },
+  {
+    "input": {
+      "terms": [],
+      "items": []
+    },
+    "expected": {
+      "ok": false,
+      "error": "invalid query",
+      "matches": []
+    }
+  },
+  {
+    "input": {
+      "terms": [
+        "red"
+      ],
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "matches": []
+    }
+  }
+]

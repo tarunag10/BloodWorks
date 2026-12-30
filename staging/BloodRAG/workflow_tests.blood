@@ -1,0 +1,28 @@
+namespace blood_rag
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"query\":\"cat\",\"budget\":6,\"items\":[{\"id\":\"a\",\"text\":\"cat\"},{\"id\":\"b\",\"text\":\"catfish\"},{\"id\":\"c\",\"text\":\"dog\"}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.selected.len() == 1
+    assert result.selected[0] == "a"
+    assert result.bytes == 3
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"query\":\"\",\"budget\":0,\"items\":[]}")?)?
+    assert result.ok == false
+    assert result.error == "empty query"
+    assert result.selected.len() == 0
+
+    assert result.bytes == 0
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"query\":\"x\",\"budget\":1,\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.selected.len() == 0
+
+    assert result.bytes == 0
+}

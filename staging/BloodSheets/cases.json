@@ -1,0 +1,60 @@
+[
+  {
+    "input": {
+      "items": [
+        {
+          "id": "a",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "b",
+          "values": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "sums": [
+        3,
+        7
+      ],
+      "total": 10
+    }
+  },
+  {
+    "input": {
+      "items": [
+        {
+          "id": "",
+          "values": [
+            1
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "invalid row",
+      "sums": [],
+      "total": 0
+    }
+  },
+  {
+    "input": {
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "sums": [],
+      "total": 0
+    }
+  }
+]

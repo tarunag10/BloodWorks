@@ -1,0 +1,14 @@
+namespace blood_dataset
+
+test "quoted fields and ragged rows" {
+    let data = std.bytes.of_str("id,value\n1,\"a,b\"\n2\n")
+    let result = inspect(data.view_of())?
+    assert result.rows == 3
+    assert result.columns == 2
+    assert result.ragged == 1
+}
+test "empty input" {
+    let data = std.bytes.of_str("")
+    let result = inspect(data.view_of())?
+    assert result.rows == 0
+}

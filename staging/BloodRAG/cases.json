@@ -1,0 +1,56 @@
+[
+  {
+    "input": {
+      "query": "cat",
+      "budget": 6,
+      "items": [
+        {
+          "id": "a",
+          "text": "cat"
+        },
+        {
+          "id": "b",
+          "text": "catfish"
+        },
+        {
+          "id": "c",
+          "text": "dog"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "selected": [
+        "a"
+      ],
+      "bytes": 3
+    }
+  },
+  {
+    "input": {
+      "query": "",
+      "budget": 0,
+      "items": []
+    },
+    "expected": {
+      "ok": false,
+      "error": "empty query",
+      "selected": [],
+      "bytes": 0
+    }
+  },
+  {
+    "input": {
+      "query": "x",
+      "budget": 1,
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "selected": [],
+      "bytes": 0
+    }
+  }
+]

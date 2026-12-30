@@ -1,0 +1,32 @@
+namespace blood_memory
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"now\":10,\"items\":[{\"id\":\"a\",\"created\":5,\"ttl\":5},{\"id\":\"b\",\"created\":5,\"ttl\":6},{\"id\":\"c\",\"created\":0,\"ttl\":0}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.active.len() == 2
+    assert result.active[0] == "b"
+    assert result.active[1] == "c"
+    assert result.expired.len() == 1
+    assert result.expired[0] == "a"
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"now\":0,\"items\":[{\"id\":\"a\",\"created\":1,\"ttl\":0}]}")?)?
+    assert result.ok == false
+    assert result.error == "invalid memory"
+    assert result.active.len() == 0
+
+    assert result.expired.len() == 0
+
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"now\":0,\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.active.len() == 0
+
+    assert result.expired.len() == 0
+
+}

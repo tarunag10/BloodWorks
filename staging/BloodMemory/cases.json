@@ -1,0 +1,65 @@
+[
+  {
+    "input": {
+      "now": 10,
+      "items": [
+        {
+          "id": "a",
+          "created": 5,
+          "ttl": 5
+        },
+        {
+          "id": "b",
+          "created": 5,
+          "ttl": 6
+        },
+        {
+          "id": "c",
+          "created": 0,
+          "ttl": 0
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "active": [
+        "b",
+        "c"
+      ],
+      "expired": [
+        "a"
+      ]
+    }
+  },
+  {
+    "input": {
+      "now": 0,
+      "items": [
+        {
+          "id": "a",
+          "created": 1,
+          "ttl": 0
+        }
+      ]
+    },
+    "expected": {
+      "ok": false,
+      "error": "invalid memory",
+      "active": [],
+      "expired": []
+    }
+  },
+  {
+    "input": {
+      "now": 0,
+      "items": []
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "active": [],
+      "expired": []
+    }
+  }
+]

@@ -1,0 +1,37 @@
+namespace blood_sync
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"items\":[{\"id\":\"a\",\"base\":\"1\",\"local\":\"2\",\"remote\":\"1\"},{\"id\":\"b\",\"base\":\"1\",\"local\":\"1\",\"remote\":\"2\"},{\"id\":\"c\",\"base\":\"1\",\"local\":\"2\",\"remote\":\"3\"}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.push_ids.len() == 1
+    assert result.push_ids[0] == "a"
+    assert result.pull_ids.len() == 1
+    assert result.pull_ids[0] == "b"
+    assert result.conflicts.len() == 1
+    assert result.conflicts[0] == "c"
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"items\":[{\"id\":\"\",\"base\":\"\",\"local\":\"\",\"remote\":\"\"}]}")?)?
+    assert result.ok == false
+    assert result.error == "invalid record"
+    assert result.push_ids.len() == 0
+
+    assert result.pull_ids.len() == 0
+
+    assert result.conflicts.len() == 0
+
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.push_ids.len() == 0
+
+    assert result.pull_ids.len() == 0
+
+    assert result.conflicts.len() == 0
+
+}

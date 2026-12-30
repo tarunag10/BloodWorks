@@ -1,0 +1,4 @@
+namespace blood_mcp
+
+test "UTF8 byte count" { assert count_bytes("café") == 5 }
+test "empty byte count" { assert count_bytes("") == 0 }

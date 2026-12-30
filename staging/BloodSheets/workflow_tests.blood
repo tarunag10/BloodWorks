@@ -1,0 +1,29 @@
+namespace blood_sheets
+
+test "workflow case 1" {
+    let result = std.json.decode<Response>(process_json("{\"items\":[{\"id\":\"a\",\"values\":[1,2]},{\"id\":\"b\",\"values\":[3,4]}]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.sums.len() == 2
+    assert result.sums[0] == 3
+    assert result.sums[1] == 7
+    assert result.total == 10
+}
+
+test "workflow case 2" {
+    let result = std.json.decode<Response>(process_json("{\"items\":[{\"id\":\"\",\"values\":[1]}]}")?)?
+    assert result.ok == false
+    assert result.error == "invalid row"
+    assert result.sums.len() == 0
+
+    assert result.total == 0
+}
+
+test "workflow case 3" {
+    let result = std.json.decode<Response>(process_json("{\"items\":[]}")?)?
+    assert result.ok == true
+    assert result.error == ""
+    assert result.sums.len() == 0
+
+    assert result.total == 0
+}
