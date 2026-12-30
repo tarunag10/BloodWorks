@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "core": {
+    "name": "bloodworks",
+    "version": "0.1.0",
+    "stage": "experimental"
+  },
+  "applications": [
+    {
+      "name": "BloodBrowser",
+      "repository": "https://github.com/tarunag10/BloodBrowser",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodCode",
+      "repository": "https://github.com/tarunag10/BloodCode",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodAgentOS",
+      "repository": "https://github.com/tarunag10/BloodAgentOS",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodFlow",
+      "repository": "https://github.com/tarunag10/BloodFlow",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodStudio",
+      "repository": "https://github.com/tarunag10/BloodStudio",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodDrive",
+      "repository": "https://github.com/tarunag10/BloodDrive",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodGit",
+      "repository": "https://github.com/tarunag10/BloodGit",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodTest",
+      "repository": "https://github.com/tarunag10/BloodTest",
+      "status": "repository-created"
+    },
+    {
+      "name": "BloodObserve",
+      "repository": "https://github.com/tarunag10/BloodObserve",
+      "status": "planned"
+    },
+    {
+      "name": "BloodResearch",
+      "repository": "https://github.com/tarunag10/BloodResearch",
+      "status": "planned"
+    },
+    {
+      "name": "BloodTerminal",
+      "repository": "https://github.com/tarunag10/BloodTerminal",
+      "status": "planned"
+    },
+    {
+      "name": "BloodBuild",
+      "repository": "https://github.com/tarunag10/BloodBuild",
+      "status": "planned"
+    },
+    {
+      "name": "BloodAPI",
+      "repository": "https://github.com/tarunag10/BloodAPI",
+      "status": "planned"
+    },
+    {
+      "name": "BloodDeploy",
+      "repository": "https://github.com/tarunag10/BloodDeploy",
+      "status": "planned"
+    },
+    {
+      "name": "BloodDB",
+      "repository": "https://github.com/tarunag10/BloodDB",
+      "status": "planned"
+    },
+    {
+      "name": "BloodBenchmark",
+      "repository": "https://github.com/tarunag10/BloodBenchmark",
+      "status": "planned"
+    },
+    {
+      "name": "BloodInference",
+      "repository": "https://github.com/tarunag10/BloodInference",
+      "status": "planned"
+    },
+    {
+      "name": "BloodVector",
+      "repository": "https://github.com/tarunag10/BloodVector",
+      "status": "planned"
+    },
+    {
+      "name": "BloodRAG",
+      "repository": "https://github.com/tarunag10/BloodRAG",
+      "status": "planned"
+    },
+    {
+      "name": "BloodContext",
+      "repository": "https://github.com/tarunag10/BloodContext",
+      "status": "planned"
+    },
+    {
+      "name": "BloodMCP",
+      "repository": "https://github.com/tarunag10/BloodMCP",
+      "status": "planned"
+    },
+    {
+      "name": "BloodMemory",
+      "repository": "https://github.com/tarunag10/BloodMemory",
+      "status": "planned"
+    },
+    {
+      "name": "BloodDataset",
+      "repository": "https://github.com/tarunag10/BloodDataset",
+      "status": "planned"
+    },
+    {
+      "name": "BloodEval",
+      "repository": "https://github.com/tarunag10/BloodEval",
+      "status": "planned"
+    },
+    {
+      "name": "BloodPDF",
+      "repository": "https://github.com/tarunag10/BloodPDF",
+      "status": "planned"
+    },
+    {
+      "name": "BloodOffice",
+      "repository": "https://github.com/tarunag10/BloodOffice",
+      "status": "planned"
+    },
+    {
+      "name": "BloodSheets",
+      "repository": "https://github.com/tarunag10/BloodSheets",
+      "status": "planned"
+    },
+    {
+      "name": "BloodDesign",
+      "repository": "https://github.com/tarunag10/BloodDesign",
+      "status": "planned"
+    },
+    {
+      "name": "BloodCanvas",
+      "repository": "https://github.com/tarunag10/BloodCanvas",
+      "status": "planned"
+    },
+    {
+      "name": "BloodSync",
+      "repository": "https://github.com/tarunag10/BloodSync",
+      "status": "planned"
+    },
+    {
+      "name": "BloodBackup",
+      "repository": "https://github.com/tarunag10/BloodBackup",
+      "status": "planned"
+    },
+    {
+      "name": "BloodSearch",
+      "repository": "https://github.com/tarunag10/BloodSearch",
+      "status": "planned"
+    }
+  ]
+}
