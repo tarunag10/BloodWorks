@@ -129,11 +129,14 @@
     {
       "name": "BloodTerminal",
       "repository": "https://github.com/tarunag10/BloodTerminal",
-      "status": "native-process-integration-merged",
-      "mergeCommit": "b68ced4bb4c8791d15d67811a1934cad4372ef65",
-      "verification": "https://github.com/tarunag10/BloodTerminal/actions/runs/52852174738",
+      "status": "native-desktop-headless-verified",
+      "mergeCommit": "1327673cbcc03b0e72555fe1a3288cb644f87f5e",
+      "verification": "https://github.com/tarunag10/BloodTerminal/actions/runs/52852899785",
       "version": "0.2.0",
-      "repositoryCreated": true
+      "repositoryCreated": true,
+      "cliMergeCommit": "b68ced4bb4c8791d15d67811a1934cad4372ef65",
+      "cliVerification": "https://github.com/tarunag10/BloodTerminal/actions/runs/52852174738",
+      "desktopRuntimeVerified": false
     },
     {
       "name": "BloodBuild",
