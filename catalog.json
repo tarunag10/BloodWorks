@@ -73,10 +73,13 @@
     {
       "name": "BloodObserve",
       "repository": "https://github.com/tarunag10/BloodObserve",
-      "status": "structured-cli-merged",
-      "mergeCommit": "86a2a0feb4cc73ca90e24733279fcccf798901f7",
-      "verification": "https://github.com/tarunag10/BloodObserve/actions/runs/52848867515",
-      "version": "0.1.0"
+      "status": "native-desktop-headless-verified",
+      "mergeCommit": "a463b7247ce84d486db3100b7b843f94bb1fac1f",
+      "verification": "https://github.com/tarunag10/BloodObserve/actions/runs/52849675159",
+      "version": "0.1.0",
+      "cliMergeCommit": "86a2a0feb4cc73ca90e24733279fcccf798901f7",
+      "cliVerification": "https://github.com/tarunag10/BloodObserve/actions/runs/52848867515",
+      "desktopRuntimeVerified": false
     },
     {
       "name": "BloodResearch",
@@ -97,37 +100,58 @@
     {
       "name": "BloodBuild",
       "repository": "https://github.com/tarunag10/BloodBuild",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "46cba69ccdccc46f0fec82fb1fc9b2c8d91b0f0a",
+      "verification": "https://github.com/tarunag10/BloodBuild/actions/runs/52849856624",
+      "version": "0.1.0"
     },
     {
       "name": "BloodAPI",
       "repository": "https://github.com/tarunag10/BloodAPI",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "5c056ff8febefd8c5f0ca770b6628c44c833509b",
+      "verification": "https://github.com/tarunag10/BloodAPI/actions/runs/52850216971",
+      "version": "0.1.0"
     },
     {
       "name": "BloodDeploy",
       "repository": "https://github.com/tarunag10/BloodDeploy",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "267ec521457c12a2059e48008504aeba21d3121a",
+      "verification": "https://github.com/tarunag10/BloodDeploy/actions/runs/52849875885",
+      "version": "0.1.0"
     },
     {
       "name": "BloodDB",
       "repository": "https://github.com/tarunag10/BloodDB",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "7c00323a828e19f1c38d5d87712216227eeedad6",
+      "verification": "https://github.com/tarunag10/BloodDB/actions/runs/52849871428",
+      "version": "0.1.0"
     },
     {
       "name": "BloodBenchmark",
       "repository": "https://github.com/tarunag10/BloodBenchmark",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "692e73b5dd44d2919ff25c3a9bee3b8e466ef0ac",
+      "verification": "https://github.com/tarunag10/BloodBenchmark/actions/runs/52850218551",
+      "version": "0.1.0"
     },
     {
       "name": "BloodInference",
       "repository": "https://github.com/tarunag10/BloodInference",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "dfa6f4b4f4bd193beb7d3378638e3e741cc03987",
+      "verification": "https://github.com/tarunag10/BloodInference/actions/runs/52849879158",
+      "version": "0.1.0"
     },
     {
       "name": "BloodVector",
       "repository": "https://github.com/tarunag10/BloodVector",
-      "status": "planned"
+      "status": "structured-cli-merged",
+      "mergeCommit": "24598e0c3e7365b4a5d2f8ccaa88b661a5898161",
+      "verification": "https://github.com/tarunag10/BloodVector/actions/runs/52850123838",
+      "version": "0.1.0"
     },
     {
       "name": "BloodRAG",
