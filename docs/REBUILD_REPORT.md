@@ -1,6 +1,6 @@
-# Rebuild report — six heavy systems in Blood 0.0.28
+# Rebuild report — heavy systems rebuilt in Blood 0.0.28
 
-Six of the thirty public `Blood*` repositories were rebuilt from "JSON-in/JSON-out demo"
+The six flagship `Blood*` repositories were rebuilt from "JSON-in/JSON-out demo"
 into real systems, each with: a pure native engine, CLI, `http.App` server, inline browser UI,
 VM + HTTP tests, a same-algorithm Python baseline benchmark, and a rebuilt README that states what
 is partial. Every number below comes from `bench/results.json` in that repo, measured on the build
@@ -17,6 +17,7 @@ workspace.
 | **BloodInference** | 2,426 | 20/20 | GGUF v3 loader (`pkg/gguf`), GPT-2 BPE, transformer (RMSNorm/RoPE/GQA/KV/SwiGLU) over Q4_0/Q8_0, sampler | **runs Qwen2.5-0.5B-Instruct Q4_0** (428 MB): tiny-model logits match numpy oracle ≤1e-4; tokenizer ids 41/41 exact; coherent output; tiny per-token 17.7 µs vs 229 µs numpy | 0.5B decode **1.31 tok/s vs 6.91 tok/s** numpy = **0.19×** (scalar dequantising matvec, no SIMD/threads); SSE is buffered per response, not chunk-flushed |
 | **BloodCode** | 4,999 | 44/44 | trigram postings, lexer/symbols/import graph, query language, binary index | 6,805 files / 241 MB indexed in **15.7 s → 34.3 MiB**; **warm p50 3.2–47 ms beats ripgrep 10/10** (rg 48–74 ms, Python 102–159 ms) | **cold p50: rg wins 5/10** (trigram candidates are 3–12× superset of matches); indexing single-threaded |
 | **BloodAPI** | 4,198 | 54/54 | JWT HS256 (hand-written SHA-256/HMAC), token bucket, LRU+TTL cache, single-flight, breaker, histogram | in-process pipeline **190,012 req/s vs 45,248** Python = **4.2×**; p99 23 µs vs 94 µs; cache hit ratio 0.99968 | real-socket proxy **378 req/s (8 threads) vs 588** bare Node echo = 0.64×; no TLS backend |
+| **BloodQueue** (new) | 4,050 | 33/33 | CRC32-framed WAL segments, binary-heap scheduler, leases/reap, retry/backoff/dead-letter, snapshot+compaction | durable 20k enqueue/ack **102,382 ops/s vs 25,649** sqlite3 WAL = **4.0×**; pure 823,700 vs 464,631 = **1.77×** | pure p99 **9.55 vs 7.86 µs** (0.82×); single listener, fsync per record, no clean-shutdown snapshot |
 | **BloodObserve** | 3,721 | 32/32 | columnar blocks (delta-of-delta ts, ZigZag varints, dictionaries), segment footer + term index, exact p50/p95/p99 | encode **1.01M ev/s vs 125k Python** = 8.1×, **31.5 B/event** (1.60×); query p95 **15.6 ms vs 197 ms sqlite3**; group_by **23 ms vs 881 ms sqlite3** | sqlite3 wins narrow range count by 1.3 ms; compression modest (no RLE/zstd) |
 
 ## What was actually verified after the builders reported
@@ -31,6 +32,7 @@ For each repo the parent agent re-ran from the clone: `git log -1`, `git status`
 - BloodInference: `info` on the 428 MB GGUF (layers 24, embd 896, heads 14/2), `tokenize`, `gen` → coherent English at 1.39 tok/s.
 - BloodCode (8196): `/api/health` (688 files), `/` 12 KB UI, `/api/search?q=sym:std.text.len` → 1 hit in 1.0 ms.
 - BloodAPI (8193/8194): 401 without token → token minted by CLI → 200 `MISS`, 200 `HIT`, remaining 4→3→2; `/` 17.7 KB dashboard with canvas.
+- BloodQueue (8192): enqueue 201 `{"id":1}` → reserve 200 (reserved, lease 5047 ms) → stats (reserved 1), `/` 11.1 KB UI.
 - BloodObserve (8195): 5,000 seeded events, `/api/agg` group_by service (api 2311, auth 1019, worker 955, billing 715), text query 639 hits in 0.62 ms, canvas dashboard.
 
 ## What changed in the fleet
