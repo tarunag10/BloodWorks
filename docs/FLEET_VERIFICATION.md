@@ -36,7 +36,7 @@ every workflow run for that exact commit. Regenerate with
 | [BloodTest](https://github.com/tarunag10/BloodTest) | 1.0.0 | 0.0.28 | `39f18a5` | [green](https://github.com/tarunag10/BloodTest/actions/runs/52973358594) |
 | [BloodTransaction](https://github.com/tarunag10/BloodTransaction) | 1.0.0 | 0.0.28 | `c73d332` | [green](https://github.com/tarunag10/BloodTransaction/actions/runs/52894776686) |
 | [BloodVector](https://github.com/tarunag10/BloodVector) | 0.2.0 | 0.0.28 | `a965dc7` | [green](https://github.com/tarunag10/BloodVector/actions/runs/52988699165) |
-| [BloodWorks](https://github.com/tarunag10/BloodWorks) | – | – | `38da1b3` | [green](https://github.com/tarunag10/BloodWorks/actions/runs/53008890509) |
+| [BloodWorks](https://github.com/tarunag10/BloodWorks) | – | – | `b211cd2` | [green](https://github.com/tarunag10/BloodWorks/actions/runs/53027719756) |
 
 **30/30 repositories have every workflow green for the recorded HEAD.**
 
