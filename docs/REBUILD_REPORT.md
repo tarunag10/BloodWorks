@@ -59,3 +59,19 @@ For each repo the parent agent re-ran from the clone: `git log -1`, `git status`
   `tls.awslc`.
 - Each README has a "Not done yet" / limitations section; `blood lint` advisory counts are recorded
   there (e.g. BloodCode 176, BloodAPI 165) and are not zero.
+
+## Final fleet-wide verification (parent agent, after concurrent lint/CI follow-ups)
+
+Ran `verify_fleet.py` over the nine repos: all working trees clean, all pushed (`ahead=0`),
+`blood check` rc=0, `blood test` rc=0, `bench/results.json` present. `blood build` ok for all
+(`fleet_verify.json` holds the raw output). Test counts on the current HEADs:
+BloodDB 16/16, BloodVector 21/21, BloodDocument 34/34, BloodAPI 54/54, BloodCode 44/44,
+BloodInference 20/20, BloodObserve 32/32, BloodQueue 33/33, BloodCache 41/41.
+`blood lint`: rc=0 on seven (remaining advice-level notes only); rc=1 on BloodCache and BloodQueue
+(advisory `silent_catch` warnings, recorded in their READMEs).
+
+Note: a concurrent process (the previous session's still-active fleet goal) landed small follow-up
+commits on top of the rebuilds between 14:49 and 16:14 (lint fixes, `blood-lint.json`, CI runs
+native tests). Current HEADs were re-verified after those commits; no rebuild work was reverted.
+That earlier goal's "v1.0.0 JSON-CLI + desktop UI" standard is superseded by this rebuild and
+should be closed rather than continued.
