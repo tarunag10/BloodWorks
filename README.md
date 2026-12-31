@@ -7,6 +7,7 @@ The pure package at `packages/core` exposes pure resource-budget and bounds cont
 
 ## Deep dive and build template
 
+- [`docs/FLEET.md`](docs/FLEET.md) — the 30 public repos, what each is now, and what it is being rebuilt into.
 - [`docs/DEEP_DIVE.md`](docs/DEEP_DIVE.md) — honest assessment of Blood 0.0.28, where it is fast, where it is not, and what to build.
 - [`templates/bloodstack`](templates/bloodstack) — verified minimal full-stack template: pure engine + CLI + `http.App` server + inline web UI + tests + Python benchmark. `blood check` ok, 6/6 tests, builds a 1.0 MB binary, serves a working console.
 
