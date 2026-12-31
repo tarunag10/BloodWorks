@@ -1,0 +1,152 @@
+namespace bloodstack
+
+const DATA_PATH: str = "data/kv.tsv"
+
+priv fn usage() -> str {
+    "usage: bloodstack <command> [args]\n\ncommands:\n  get <key>\n  put <key> <value>\n  list [prefix]\n  bench [n]
+  serve [--port N] [--data PATH]\n  help\n"
+}
+
+priv fn load(data_path: str) -> (Store, str) needs { std.sys.Fs } {
+    let text: str = try {
+        std.sys.Fs.read_text(data_path)?
+    } catch {
+        _ => ""
+    }
+    let store: Store = Store.decode(text) catch { std.Malformed { .. } => Store.new() }
+    (store, text)
+}
+
+priv fn flag_value(args: Vec<str>, flag: str, fallback: str) -> str {
+    for i in 0..args.len() {
+        if args[i] == flag && i + 1 < args.len() {
+            return args[i + 1].clone()
+        }
+    }
+    fallback.clone()
+}
+
+priv fn serve(data_path: str, port: u16) -> u8 needs { std.sys.Host } {
+    provide { App } {
+        std.sys.Stdio.eprintln("bloodstack: http://127.0.0.1:${port} data=${data_path}")
+        try {
+            http.serve(port)?
+            0u8
+        } catch {
+            _ => {
+                std.sys.Stdio.eprintln("bloodstack: serve failed")
+                1u8
+            }
+        }
+    }
+}
+
+
+/// In-process micro-benchmark: builds `n` keys/values, then measures put, get and scan in ns.
+/// Prints JSON so `bench/bench.py` can compare against a Python implementation of the same
+/// algorithm.
+priv fn bench_cmd(n: u64) -> u8 needs { std.sys.Host } {
+    let keys: Vec<str> = Vec.with_capacity<str>(n)
+    for i in 0..n {
+        let k: str = "key/${i}"
+        keys.push(k)
+    }
+    let t0: u64 = std.perf.now_ns()
+    let s: Store = Store.new()
+    for i in 0..n {
+        let _ = s.put(keys[i], "value-${i}")
+    }
+    let t1: u64 = std.perf.now_ns()
+    let hits: u64 = 0
+    for i in 0..n {
+        if s.get(keys[i]) is .Some(_) { hits += 1 }
+    }
+    let t2: u64 = std.perf.now_ns()
+    let rows: Vec<Entry> = s.scan("key/")
+    let t3: u64 = std.perf.now_ns()
+    std.sys.Stdio.write_out("{\"n\":${n},\"hits\":${hits},\"rows\":${rows.len()},\"put_ns\":${t1 - t0},\"get_ns\":${t2 - t1},\"scan_ns\":${t3 - t2}}\n") ?? ()
+    0u8
+}
+
+priv fn run() -> u8 needs { std.sys.Host } {
+    let args: Vec<str> = std.os.args()
+    if args.len() == 0 { return 0u8 }
+    let cmd: str = args[0]
+    match cmd {
+        "help" | "--help" | "-h" => {
+            std.sys.Stdio.write_out(usage()) ?? ()
+            0u8
+        }
+        "get" => {
+            if args.len() < 2 {
+                std.sys.Stdio.eprintln(usage())
+                return 2u8
+            }
+            let (store, _raw) = load(DATA_PATH)
+            match store.get(args[1]) {
+                .Some(v) => {
+                    std.sys.Stdio.write_out("$v\n") ?? ()
+                    0u8
+                }
+                .None => {
+                    std.sys.Stdio.eprintln("bloodstack: key not found")
+                    1u8
+                }
+            }
+        }
+        "put" => {
+            if args.len() < 3 {
+                std.sys.Stdio.eprintln(usage())
+                return 2u8
+            }
+            let (store, _raw) = load(DATA_PATH)
+            let _new: bool = store.put(args[1], args[2])
+            let text: str = store.encode()
+            try {
+                std.sys.write_text(DATA_PATH, text)?
+                0u8
+            } catch {
+                err => {
+                    std.sys.Stdio.eprintln("bloodstack: ${std.text.show(err)}")
+                    1u8
+                }
+            }
+        }
+        "list" => {
+            let prefix: str = if args.len() >= 2 { args[1] } else { "" }
+            let (store, _raw) = load(DATA_PATH)
+            for e in store.scan(prefix) {
+                std.sys.Stdio.write_out("${e.key}\t${e.value}\n") ?? ()
+            }
+            0u8
+        }
+        "bench" => {
+            let n: u64 = if args.len() >= 2 { std.num.parse_u64(args[1]) catch { _ => 50000 } } else { 50000 }
+            bench_cmd(n)
+        }
+        "serve" => {
+            let port_s: str = flag_value(args, "--port", "8110")
+            let data_path: str = flag_value(args, "--data", DATA_PATH)
+            let port: u64 = std.num.parse_u64(port_s) catch { _ => 8110 }
+            let parent: str = try {
+                std.path.parent(data_path)?
+            } catch {
+                std.NotFound { .. } => ""
+            }
+            if parent.len() > 0 {
+                std.sys.Fs.make_dir_all(parent) ?? ()
+            }
+            serve(data_path, port.to_u16())
+        }
+        _ => {
+            std.sys.Stdio.eprintln(usage())
+            2u8
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        run()
+    }
+}

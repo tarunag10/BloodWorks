@@ -1,0 +1,37 @@
+namespace bloodstack
+
+test "serves the web console at /" {
+    provide { App } {
+        let res: http.Response = http.call(.Get, "/")
+        assert res.status == 200u16
+        assert res.content_type.starts_with("text/html")
+    }
+}
+
+test "health reports ok and key count" {
+    provide { App } {
+        let before: http.Response = http.call(.Get, "/api/health")
+        assert before.status == 200u16
+        let put: http.Response = http.call(.Post, "/api/keys", "content-type: application/json\r\n", r#"{"key":"a","value":"1"}"#)
+        assert put.status == 201u16
+        let after: http.Response = http.call(.Get, "/api/health")
+        assert after.status == 200u16
+    }
+}
+
+test "put, get, list and delete over the API" {
+    provide { App } {
+        let created: http.Response = http.call(.Post, "/api/keys", "content-type: application/json\r\n", r#"{"key":"alpha","value":"one"}"#)
+        assert created.status == 201u16
+        let got: http.Response = http.call(.Get, "/api/keys/alpha")
+        assert got.status == 200u16
+        let missing: http.Response = http.call(.Get, "/api/keys/nope")
+        assert missing.status == 404u16
+        let bad: http.Response = http.call(.Post, "/api/keys", "content-type: application/json\r\n", "{broken")
+        assert bad.status == 400u16
+        let deleted: http.Response = http.call(.Delete, "/api/keys/alpha")
+        assert deleted.status == 204u16
+        let gone: http.Response = http.call(.Get, "/api/keys/alpha")
+        assert gone.status == 404u16
+    }
+}

@@ -1,0 +1,100 @@
+namespace bloodstack
+
+pub fn routes() -> Vec<http.Endpoint> {
+    [
+        http.get_route("/"),
+        http.get_route("/api/health"),
+        http.get_route("/api/keys"),
+        http.post_route("/api/keys"),
+        http.get_route("/api/keys/{key}"),
+        http.delete_route("/api/keys/{key}"),
+    ]
+}
+
+@derive(std.Json)
+struct KeyValueBody {
+    key: str,
+    value: str,
+}
+
+@derive(std.Json)
+struct Item {
+    key: str,
+    value: str,
+}
+
+@derive(std.Json)
+struct Health {
+    ok: bool,
+    keys: u64,
+}
+
+fn list_keys(state: std.sync.Shared<std.sync.Mutex<Store>>) -> Vec<Item> {
+    std.sync.Shared.with_mutex(state, { s =>
+        let out: Vec<Item> = Vec.new<Item>()
+        for e in s.scan("") {
+            out.push(Item { key: e.key.clone(), value: e.value.clone() })
+        }
+        out
+    })
+}
+
+fn dispatch(state: std.sync.Shared<std.sync.Mutex<Store>>, req: http.Request) -> http.Response {
+    match req.route_id() {
+        0u32 => http.Response.text(200, INDEX_HTML.clone()).with_content_type("text/html; charset=utf-8"),
+        1u32 => {
+            let n: u64 = std.sync.Shared.with_mutex(state, { s => s.len() })
+            http.Response.json(200, Health { ok: true, keys: n })
+        }
+        2u32 => {
+            let items: Vec<Item> = list_keys(state)
+            http.Response.json(200, items)
+        }
+        3u32 => {
+            let body: KeyValueBody = std.json.decode_bytes<KeyValueBody>(req.body_bytes()) catch {
+                _ => return http.Response.error_json(400, "invalid_json", "body must be {\"key\":\"...\",\"value\":\"...\"}")
+            }
+            if body.key.len() == 0 {
+                return http.Response.error_json(400, "invalid_key", "key is required")
+            }
+            let _fresh: bool = std.sync.Shared.with_mutex(state, { mut s => s.put(body.key.clone(), body.value.clone()) })
+            http.Response.json(201, Item { key: body.key, value: body.value })
+        }
+        4u32 => {
+            let key: str = req.param(0u64) ?? ""
+            let found: Option<Item> = std.sync.Shared.with_mutex(state, { s =>
+                match s.get(key) {
+                    .Some(v) => .Some(Item { key: key.clone(), value: v }),
+                    .None => .None,
+                }
+            })
+            match found {
+                .Some(item) => http.Response.json(200, item),
+                .None => http.Response.error_json(404, "not_found", "key not found"),
+            }
+        }
+        5u32 => {
+            let key: str = req.param(0u64) ?? ""
+            let removed: bool = std.sync.Shared.with_mutex(state, { mut s => s.remove(key) })
+            if removed { http.Response.no_content() } else { http.Response.error_json(404, "not_found", "key not found") }
+        }
+        _ => http.Response.error_json(404, "not_found", "route not found"),
+    }
+}
+
+/// `http.App` layer: routes both the JSON API and the inline web console.
+pub layer App: http.App {
+    let state: std.sync.Shared<std.sync.Mutex<Store>> = std.sync.Shared.new_mutex<Store>(Store.new())
+
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        let rts: Vec<http.Endpoint> = routes()
+        for i in 0..rts.len() {
+            b.add_endpoint(rts[i], i.to_u32())?
+        }
+    }
+
+    fn handle(mut req: http.Request) -> http.Response {
+        if http.unmatched_response(req) is .Some(res) { return res }
+        dispatch(state, req)
+    }
+}

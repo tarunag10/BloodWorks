@@ -1,0 +1,71 @@
+namespace bloodstack
+
+/// Inline web console. Replace with your real UI; a build script may regenerate this file from
+/// `web/index.html` so the HTML stays editable outside Blood.
+pub const INDEX_HTML: str = r###"<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloodStack</title>
+<style>
+  body { margin: 0; background: #0e0f12; color: #e8eaef; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { color: #8b92a2; margin: 0 0 20px; font-size: 13px; }
+  .card { background: #16181d; border: 1px solid #272b35; border-radius: 12px; padding: 16px; }
+  input, button { font: inherit; padding: 9px 12px; border-radius: 8px; border: 1px solid #272b35; background: #0e0f12; color: inherit; }
+  button { background: #e05252; border-color: #e05252; cursor: pointer; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  td { padding: 8px 6px; border-bottom: 1px solid #272b35; vertical-align: top; }
+  td.k { color: #8b92a2; white-space: nowrap; }
+  .muted { color: #8b92a2; }
+  #status { font-size: 13px; color: #8b92a2; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BloodStack</h1>
+  <p class="sub">Template console &mdash; native Blood engine, HTTP API and UI in one binary.</p>
+  <div class="card">
+    <form id="put">
+      <input id="key" placeholder="key" autocomplete="off">
+      <input id="value" placeholder="value" autocomplete="off">
+      <button type="submit">Put</button>
+    </form>
+    <div id="status">loading&hellip;</div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</main>
+<script>
+const rows = document.getElementById('rows');
+const status = document.getElementById('status');
+async function refresh() {
+  const res = await fetch('/api/keys');
+  const data = await res.json();
+  rows.innerHTML = '';
+  for (const item of data) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="k"></td><td></td>`;
+    tr.children[0].textContent = item.key;
+    tr.children[1].textContent = item.value;
+    rows.appendChild(tr);
+  }
+  status.textContent = data.length + ' keys';
+}
+document.getElementById('put').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const key = document.getElementById('key').value;
+  const value = document.getElementById('value').value;
+  if (!key) return;
+  const res = await fetch('/api/keys', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, value }) });
+  if (!res.ok) status.textContent = 'error: ' + (await res.text());
+  document.getElementById('key').value = '';
+  document.getElementById('value').value = '';
+  refresh();
+});
+refresh();
+</script>
+</body>
+</html>
+"###

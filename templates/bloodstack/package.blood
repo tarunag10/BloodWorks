@@ -1,0 +1,15 @@
+Package {
+    name: "bloodstack"
+    version: "0.1.0"
+    entry: "bloodstack.main"
+    toolchain: "0.0.28"
+    caps: [.Stdio, .Fs, .Env, .Clock, .Net, .Random, .Scheduler, .Process, .Tty]
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "tls", source: .Blood, caps: [.Fs] }
+    ]
+    grants: [
+        Grant { via: ["http", "schedule"], source: .Blood, caps: [.Clock] }
+        Grant { via: ["http", "tls.io"], source: .Blood, caps: [.Fs, .Net] }
+    ]
+}

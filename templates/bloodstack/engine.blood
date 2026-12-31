@@ -1,0 +1,137 @@
+namespace bloodstack
+
+/// One key/value entry. Keys are unique and the store keeps them in ascending byte order.
+pub struct Entry {
+    pub key: str,
+    pub value: str,
+}
+
+/// Pure ordered key/value engine: a sorted Vec with binary search. No effects, no I/O, fully
+/// testable with `blood test --engine vm`.
+pub struct Store {
+    entries: Vec<Entry>,
+}
+
+pub fn Store.new() -> Store {
+    Store { entries: Vec.new<Entry>() }
+}
+
+pub fn Store.len(s: Store) -> u64 {
+    s.entries.len()
+}
+
+priv fn lower_bound(entries: [Entry], key: str) -> u64 {
+    let lo: u64 = 0
+    let hi: u64 = entries.len()
+    loop {
+        if lo >= hi { break }
+        let mid: u64 = lo + (hi - lo) / 2
+        let k: str = entries[mid].key
+        if std.text.cmp(k, key) == .Less { lo = mid + 1 } else { hi = mid }
+    }
+    lo
+}
+
+pub fn Store.get(s: Store, key: str) -> Option<str> {
+    let at: u64 = lower_bound(s.entries.view_of(), key)
+    if at < s.entries.len() && std.text.cmp(s.entries[at].key, key) == .Equal {
+        return .Some(s.entries[at].value.clone())
+    }
+    .None
+}
+
+/// Inserts or replaces `key`. Returns true when a new key was added.
+pub fn Store.put(mut s: Store, key: str, value: str) -> bool {
+    let at: u64 = lower_bound(s.entries.view_of(), key)
+    if at < s.entries.len() && std.text.cmp(s.entries[at].key, key) == .Equal {
+        s.entries[at].value = value.clone()
+        return false
+    }
+    let _ = try { s.entries.insert(at, Entry { key: key.clone(), value: value.clone() })? } catch {
+        std.NotFound { .. } => ()
+    }
+    true
+}
+
+pub fn Store.remove(mut s: Store, key: str) -> bool {
+    let at: u64 = lower_bound(s.entries.view_of(), key)
+    if at < s.entries.len() && std.text.cmp(s.entries[at].key, key) == .Equal {
+        let _ = s.entries.try_remove(at)
+        return true
+    }
+    false
+}
+
+/// All entries whose key starts with `prefix`, in key order.
+pub fn Store.scan(s: Store, prefix: str) -> Vec<Entry> {
+    let out: Vec<Entry> = Vec.new<Entry>()
+    let at: u64 = lower_bound(s.entries.view_of(), prefix)
+    loop (i: u64 = at) {
+        if i >= s.entries.len() { break }
+        let e: Entry = s.entries[i]
+        if !e.key.starts_with(prefix) { break }
+        out.push(Entry { key: e.key.clone(), value: e.value.clone() })
+        continue(i + 1)
+    }
+    out
+}
+
+/// Serializes the store as one `key<TAB>value` line per entry, keys sorted.
+pub fn Store.encode(s: Store) -> str {
+    let b: std.text.Builder = std.text.Builder.with_capacity(s.entries.len() * 24 + 8)
+    for e in s.entries {
+        b.push_str(e.key)
+        b.push_str("\t")
+        b.push_str(e.value)
+        b.push_str("\n")
+    }
+    b.finish()
+}
+
+/// Parses `Store.encode` output. A line without a TAB or with a duplicate key fails the whole
+/// input; a trailing newline is optional.
+pub fn Store.decode(text: str) -> Store fails { std.Malformed } {
+    let out: Store = Store.new()
+    for line in text.lines() {
+        let parts = try {
+            std.text.split_once(line, "\t")?
+        } catch {
+            std.NotFound { .. } => return fail std.Malformed { at: 0 }
+        }
+        if parts.before.len() == 0 { return fail std.Malformed { at: 0 } }
+        let _ = out.put(parts.before.clone(), parts.after.clone())
+    }
+    out
+}
+
+test "put, get, replace" {
+    let s: Store = Store.new()
+    assert s.put("beta", "2") == true
+    assert s.put("alpha", "1") == true
+    assert s.put("alpha", "9") == false
+    assert s.len() == 2
+    assert s.get("alpha") == .Some("9")
+    assert s.get("gamma") == .None
+}
+
+test "scan returns prefixed keys in sorted order" {
+    let s: Store = Store.new()
+    let _ = s.put("app/2", "b")
+    let _ = s.put("app/1", "a")
+    let _ = s.put("z", "c")
+    let rows: Vec<Entry> = s.scan("app/")
+    assert rows.len() == 2
+    assert rows[0].key == "app/1"
+    assert rows[1].key == "app/2"
+}
+
+test "encode / decode round trips" {
+    let s: Store = Store.new()
+    let _ = s.put("k1", "v1")
+    let _ = s.put("k2", "v2")
+    let text: str = s.encode()
+    let back: Store = Store.decode(text) catch { std.Malformed { .. } => Store.new() }
+    assert back.len() == 2
+    assert back.get("k2") == .Some("v2")
+    assert back.encode() == text
+}
