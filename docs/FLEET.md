@@ -4,7 +4,7 @@ Each repository is independent and public under `github.com/tarunag10`. The firs
 
 | Repo | Blood LOC | What it is now | What it becomes | Status |
 |---|---:|---|---|---|
-| [BloodAPI](https://github.com/tarunag10/BloodAPI) | 861 | shallow JSON CLI (v1 demo) | HTTP edge gateway: router, JWT HS256, token bucket, LRU+TTL cache, single-flight, breaker, dashboard | wave 2 — queued |
+| [BloodAPI](https://github.com/tarunag10/BloodAPI) | 4198 | rebuilt: gateway (JWT HS256, token bucket, LRU+TTL cache, single-flight, breaker, histogram) + dashboard | HTTP edge gateway: router, JWT HS256, token bucket, LRU+TTL cache, single-flight, breaker, dashboard | **rebuilt & verified** (54/54 tests; 190k req/s in-process vs 45k Python = 4.2×; real-socket proxy 378 vs Node echo 1104 — proxy hop + slow loopback) |
 | [BloodAgentOS](https://github.com/tarunag10/BloodAgentOS) | 778 | shallow JSON CLI (v1 demo) | Agent runtime: tool registry, MCP server, durable queue, budgets, approvals, SSE timeline | wave 3+ — designed |
 | [BloodBenchmark](https://github.com/tarunag10/BloodBenchmark) | 790 | shallow JSON CLI (v1 demo) | Benchmark runner for the fleet: runs Blood vs baselines, medians, JSON + markdown report | wave 3+ — designed |
 | [BloodBrowser](https://github.com/tarunag10/BloodBrowser) | 998 | shallow JSON CLI (v1 demo) | Headless HTML parser + DOM + CSS cascade + layout engine (engine first, rendering later) | wave 3+ — designed |
