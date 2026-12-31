@@ -7,9 +7,9 @@ every workflow run for that exact commit. Regenerate with
 
 | Repo | Version | Toolchain | HEAD | CI for HEAD |
 |---|---:|---:|---|---|
-| [Blood-AI-Switchboard](https://github.com/tarunag10/Blood-AI-Switchboard) | – | – | `171e6bd` | [failure/success](https://github.com/tarunag10/Blood-AI-Switchboard/actions/runs/52879950284) |
+| [Blood-AI-Switchboard](https://github.com/tarunag10/Blood-AI-Switchboard) | – | – | `85eb303` | in_progress |
 | [BloodAgentOS](https://github.com/tarunag10/BloodAgentOS) | 1.0.0 | 0.0.28 | `52180a8` | [green](https://github.com/tarunag10/BloodAgentOS/actions/runs/52887179855) |
-| [BloodAPI](https://github.com/tarunag10/BloodAPI) | 0.2.0 | 0.0.28 | `4bea663` | failure |
+| [BloodAPI](https://github.com/tarunag10/BloodAPI) | 0.2.0 | 0.0.28 | `31e5456` | [green](https://github.com/tarunag10/BloodAPI/actions/runs/52982626858) |
 | [BloodBenchmark](https://github.com/tarunag10/BloodBenchmark) | 1.0.0 | 0.0.28 | `cfa119a` | [green](https://github.com/tarunag10/BloodBenchmark/actions/runs/52887185710) |
 | [BloodBrowser](https://github.com/tarunag10/BloodBrowser) | 1.0.0 | 0.0.28 | `cb605ec` | [green](https://github.com/tarunag10/BloodBrowser/actions/runs/52887189022) |
 | [BloodBuild](https://github.com/tarunag10/BloodBuild) | 1.0.0 | 0.0.28 | `7ffea6e` | [green](https://github.com/tarunag10/BloodBuild/actions/runs/52887192419) |
@@ -33,8 +33,8 @@ every workflow run for that exact commit. Regenerate with
 | [BloodTerminal](https://github.com/tarunag10/BloodTerminal) | 1.0.0 | 0.0.28 | `f6068fd` | [green](https://github.com/tarunag10/BloodTerminal/actions/runs/52973146573) |
 | [BloodTest](https://github.com/tarunag10/BloodTest) | 1.0.0 | 0.0.28 | `39f18a5` | [green](https://github.com/tarunag10/BloodTest/actions/runs/52973358594) |
 | [BloodTransaction](https://github.com/tarunag10/BloodTransaction) | 1.0.0 | 0.0.28 | `c73d332` | [green](https://github.com/tarunag10/BloodTransaction/actions/runs/52894776686) |
-| [BloodVector](https://github.com/tarunag10/BloodVector) | 0.2.0 | 0.0.28 | `7bf6475` | [green](https://github.com/tarunag10/BloodVector/actions/runs/52979216860) |
-| [BloodWorks](https://github.com/tarunag10/BloodWorks) | – | – | `7028d71` | [green](https://github.com/tarunag10/BloodWorks/actions/runs/52981101670) |
+| [BloodVector](https://github.com/tarunag10/BloodVector) | 0.2.0 | 0.0.28 | `a965dc7` | [green](https://github.com/tarunag10/BloodVector/actions/runs/52988699165) |
+| [BloodWorks](https://github.com/tarunag10/BloodWorks) | – | – | `8d23054` | [green](https://github.com/tarunag10/BloodWorks/actions/runs/52981953659) |
 
-**26/28 repositories have every workflow green for the recorded HEAD.**
+**27/28 repositories have every workflow green for the recorded HEAD.**
 
