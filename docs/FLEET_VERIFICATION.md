@@ -14,7 +14,7 @@ every workflow run for that exact commit. Regenerate with
 | [BloodBrowser](https://github.com/tarunag10/BloodBrowser) | 1.0.0 | 0.0.28 | `cb605ec` | [green](https://github.com/tarunag10/BloodBrowser/actions/runs/52887189022) |
 | [BloodBuild](https://github.com/tarunag10/BloodBuild) | 1.0.0 | 0.0.28 | `7ffea6e` | [green](https://github.com/tarunag10/BloodBuild/actions/runs/52887192419) |
 | [BloodCode](https://github.com/tarunag10/BloodCode) | 0.5.0 | 0.0.28 | `7e9eb1d` | [green](https://github.com/tarunag10/BloodCode/actions/runs/52980239061) |
-| [BloodContextForge](https://github.com/tarunag10/BloodContextForge) | – | – | `536e5de` | [green](https://github.com/tarunag10/BloodContextForge/actions/runs/52890535385) |
+| [BloodContextForge](https://github.com/tarunag10/BloodContextForge) | – | – | `56b6199` | [green](https://github.com/tarunag10/BloodContextForge/actions/runs/53006764372) |
 | [BloodContract](https://github.com/tarunag10/BloodContract) | 1.0.0 | 0.0.28 | `be20970` | [green](https://github.com/tarunag10/BloodContract/actions/runs/52894722438) |
 | [BloodDB](https://github.com/tarunag10/BloodDB) | 0.2.0 | 0.0.28 | `5f892ca` | [green](https://github.com/tarunag10/BloodDB/actions/runs/52979749308) |
 | [BloodDeploy](https://github.com/tarunag10/BloodDeploy) | 1.0.0 | 0.0.28 | `3a9e981` | [green](https://github.com/tarunag10/BloodDeploy/actions/runs/52887204501) |
@@ -34,7 +34,7 @@ every workflow run for that exact commit. Regenerate with
 | [BloodTest](https://github.com/tarunag10/BloodTest) | 1.0.0 | 0.0.28 | `39f18a5` | [green](https://github.com/tarunag10/BloodTest/actions/runs/52973358594) |
 | [BloodTransaction](https://github.com/tarunag10/BloodTransaction) | 1.0.0 | 0.0.28 | `c73d332` | [green](https://github.com/tarunag10/BloodTransaction/actions/runs/52894776686) |
 | [BloodVector](https://github.com/tarunag10/BloodVector) | 0.2.0 | 0.0.28 | `a965dc7` | [green](https://github.com/tarunag10/BloodVector/actions/runs/52988699165) |
-| [BloodWorks](https://github.com/tarunag10/BloodWorks) | – | – | `2e9894b` | [green](https://github.com/tarunag10/BloodWorks/actions/runs/52998665667) |
+| [BloodWorks](https://github.com/tarunag10/BloodWorks) | – | – | `cb34680` | [green](https://github.com/tarunag10/BloodWorks/actions/runs/53006775977) |
 
 **28/28 repositories have every workflow green for the recorded HEAD.**
 
