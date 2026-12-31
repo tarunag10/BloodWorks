@@ -17,13 +17,14 @@ The pure package at `packages/core` exposes pure resource-budget and bounds cont
 
 Requires Blood 0.0.28 and Clang 16+. Run `blood check`, `blood lint`, `blood test --engine native`, and `blood bench`. Benchmarks are measured only by the compiler on the execution host; no superiority claims are made.
 
-## Applications (all 28 owned repositories)
+## Applications (all 30 owned repositories)
 - [Blood-AI-Switchboard](https://github.com/tarunag10/Blood-AI-Switchboard)
-- [BloodAgentOS](https://github.com/tarunag10/BloodAgentOS)
 - [BloodAPI](https://github.com/tarunag10/BloodAPI)
+- [BloodAgentOS](https://github.com/tarunag10/BloodAgentOS)
 - [BloodBenchmark](https://github.com/tarunag10/BloodBenchmark)
 - [BloodBrowser](https://github.com/tarunag10/BloodBrowser)
 - [BloodBuild](https://github.com/tarunag10/BloodBuild)
+- [BloodCache](https://github.com/tarunag10/BloodCache)
 - [BloodCode](https://github.com/tarunag10/BloodCode)
 - [BloodContextForge](https://github.com/tarunag10/BloodContextForge)
 - [BloodContract](https://github.com/tarunag10/BloodContract)
@@ -37,6 +38,7 @@ Requires Blood 0.0.28 and Clang 16+. Run `blood check`, `blood lint`, `blood tes
 - [BloodInference](https://github.com/tarunag10/BloodInference)
 - [BloodLegalLint](https://github.com/tarunag10/BloodLegalLint)
 - [BloodObserve](https://github.com/tarunag10/BloodObserve)
+- [BloodQueue](https://github.com/tarunag10/BloodQueue)
 - [BloodReason](https://github.com/tarunag10/BloodReason)
 - [BloodRegulatory](https://github.com/tarunag10/BloodRegulatory)
 - [BloodResearch](https://github.com/tarunag10/BloodResearch)

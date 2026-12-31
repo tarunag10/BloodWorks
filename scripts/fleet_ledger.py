@@ -32,7 +32,7 @@ for repo in repos:
 
 # ledger markdown
 now = time.strftime("%Y-%m-%d")
-lines = [f"# Fleet verification ledger — {now}", "",
+lines = [f"# Fleet verification ledger — {now} (30 owned repositories)", "",
          "Fully generated from the pushed `main` HEAD of each owned repository: package",
          "version/toolchain from `package.blood`, and the GitHub Actions conclusion of",
          "every workflow run for that exact commit. Regenerate with",
@@ -64,6 +64,24 @@ for app in cat.get("applications", []):
     if r["ci_url"]:
         app["verification"] = r["ci_url"]
     app["lastVerified"] = now
+
+# ensure every owned repo has a catalog entry
+existing = {a.get("name") for a in cat.get("applications", [])}
+for r in rows:
+    if r["repo"] not in existing:
+        cat.setdefault("applications", []).append({
+            "name": r["repo"],
+            "repository": f"https://github.com/tarunag10/{r['repo']}",
+            "status": "rebuilt" if r["version"] else "active",
+            "version": r["version"],
+            "toolchain": r["toolchain"],
+            "headCommit": r["head"],
+            "ciStatus": r["ci"],
+            "verification": r["ci_url"],
+            "lastVerified": now,
+            "repositoryCreated": True,
+        })
+
 json.dump(cat, open(cat_path, "w"), indent=2)
 print("green", green, "of", len(rows))
 for r in rows:
