@@ -2,7 +2,7 @@
 """Generate BloodWorks fleet verification ledger and refresh catalog.json from GitHub state."""
 import json, os, re, subprocess, time
 
-BASE = os.environ.get("BLOOD_FLEET", os.path.expanduser("~/work/blood-fleet"))
+BASE = os.environ.get("BLOOD_FLEET", "blood-fleet")
 WS = os.path.join(BASE, "work", "BloodWorks")
 repos = json.load(open(os.path.join(BASE, "repos.json")))["owned"]
 

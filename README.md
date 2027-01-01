@@ -57,3 +57,26 @@ Per-repo HEAD and workflow conclusions for the exact pushed commit: [`docs/FLEET
 <!-- FLEET:END -->
 
 Security-sensitive networking, cryptography, sandboxing and credentials must remain behind mature, audited host components. This project is independent of anomalyco.
+
+
+## Landing page and Vercel deployment
+
+`site/index.html` is a self-contained static landing page for this project (inline CSS/JS, one
+`screenshot.png`, no external fonts or CDNs). `vercel.json` at the repo root points at it.
+
+**Vercel dashboard:** import this repository → Framework Preset **Other** → Root Directory `./` →
+Build Command *(leave empty)* → Output Directory `site` → Deploy. The page is served at `/`.
+
+**Vercel CLI:**
+
+```sh
+npm i -g vercel
+vercel login
+vercel --prod
+```
+
+**From CI or another agent with a token** (never commit the token):
+
+```sh
+VERCEL_TOKEN="$VERCEL_TOKEN" npx vercel --prod --yes
+```
