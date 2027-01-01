@@ -249,7 +249,7 @@ Why this shape:
 ## 7. Blood in practice: what the compiler accepts, and the traps
 
 These were learned building the template against 0.0.28 and are encoded in
-`/home/tarun/work/blood-fleet/PLAYBOOK.md` for every builder:
+`$BLOOD_SRC-fleet/PLAYBOOK.md` for every builder:
 
 - `let mut` is gone: locals are mutable by default; `mut` is a *borrow mode* on params and call
   sites (`f(mut x)`, `Shared.with_mutex(s, { mut x => ... })`).
@@ -294,7 +294,7 @@ BloodReason's rule engine.
 
 | Risk | Mitigation |
 |---|---|
-| Pre-alpha checker rejects a design mid-build | Build in 30–80-line increments; grep `/home/tarun/work/blood/{apps,pkg}` for a working shape; compose from verified template |
+| Pre-alpha checker rejects a design mid-build | Build in 30–80-line increments; grep `$BLOOD_SRC/{apps,pkg}` for a working shape; compose from verified template |
 | No native UI toolchain | Ship browser UI + CLI everywhere; TUI (`pkg/tui`) where a terminal UI is natural; native `pkg/ui` only on a host with Vulkan/wgpu/Clang 19 |
 | Benchmarks unfair or flattering | Same-algorithm Python baseline checked in; mature C/Rust tool as a third column; report losses |
 | Overclaiming completeness | Every README has a "Not done yet" section; catalog status is one of prototype / engine-complete / end-to-end / partial |
@@ -306,8 +306,8 @@ BloodReason's rule engine.
 ## 9. Appendix
 
 - Installed compiler: `blood 0.0.28 (#de7e0ab5)`, `PATH=$HOME/.blood/bin`, `BLOOD_CC=$HOME/.local/clang18/bin/clang`.
-- Language source checkout: `/home/tarun/work/blood` (tag 0.0.28; `apps/`, `bench/everyday/`, `pkg/*/README.md` are the API reference).
-- Fleet workspace: `/home/tarun/work/blood-fleet` — `PLAYBOOK.md`, `briefs/`, `template/bloodstack/`, `work/<Repo>` clones, `results/`.
-- Python baselines venv: `~/.hermes/cache/scratch/bench-venv` (numpy 2.6.0, pypdf 7.4.2, rank_bm25; `hnswlib` cannot build on this host, so HNSW baselines are pure stdlib).
+- Language source checkout: `$BLOOD_SRC` (tag 0.0.28; `apps/`, `bench/everyday/`, `pkg/*/README.md` are the API reference).
+- Fleet workspace: `$BLOOD_SRC-fleet` — `PLAYBOOK.md`, `briefs/`, `template/bloodstack/`, `work/<Repo>` clones, `results/`.
+- Python baselines venv: `your-python-venv` (numpy 2.6.0, pypdf 7.4.2, rank_bm25; `hnswlib` cannot build on this host, so HNSW baselines are pure stdlib).
 - Upstream claims cited: incremental check ~0.2 s on 3.6M lines; WASM module 25–27% smaller than
   Rust after gzip (both from `anomalyco/blood` README as of 0.0.28).

@@ -34,5 +34,5 @@ puts in 917 ms in Blood vs 93 ms in Python (Vec::insert shifts owned strings —
 while point lookups take 2.9 ms vs 13.9 ms and the full scan 1.5 ms vs 12.8 ms. Data layout, not
 the language, decides. Real engines here use B-trees / log-structured writes.
 
-See `docs/DEEP_DIVE.md` for the design rationale and `../../../blood-fleet/PLAYBOOK.md` (workspace)
-for the Blood 0.0.28 syntax traps this template already avoids.
+See `docs/DEEP_DIVE.md` for the design rationale for the Blood 0.0.28 syntax traps this template already avoids; the fleet's measured
+results are in `docs/REBUILD_REPORT.md`.
