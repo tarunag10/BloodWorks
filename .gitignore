@@ -5,3 +5,5 @@ build/
 *.key
 *.pem
 .vercel/
+__pycache__/
+*.pyc
