@@ -9,6 +9,8 @@ The pure package at `packages/core` exposes pure resource-budget and bounds cont
 
 - [`docs/REBUILD_REPORT.md`](docs/REBUILD_REPORT.md) — measured results, verification transcripts and honest losses for the six rebuilt flagships.
 - [`docs/FLEET.md`](docs/FLEET.md) — the 30 public repos, what each is now, and what it is being rebuilt into.
+- [`docs/VERCEL_DEPLOY.md`](docs/VERCEL_DEPLOY.md) — deploying each landing page on Vercel (dashboard, CLI, token rules).
+- [`site/`](site/index.html) — the hub landing page (static; `vercel.json` at the root).
 - [`docs/DEEP_DIVE.md`](docs/DEEP_DIVE.md) — honest assessment of Blood 0.0.28, where it is fast, where it is not, and what to build.
 - [`docs/FLEET_VERIFICATION.md`](docs/FLEET_VERIFICATION.md) — generated ledger of every repo's pinned version and GitHub Actions result for its pushed HEAD.
 - [`templates/bloodstack`](templates/bloodstack) — verified minimal full-stack template: pure engine + CLI + `http.App` server + inline web UI + tests + Python benchmark. `blood check` ok, 6/6 tests, builds a 1.0 MB binary, serves a working console.
